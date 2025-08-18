@@ -13,10 +13,9 @@ export default function ProductDetailsWrapper({ product }) {
 
   const availableSizesForColor = product.variants.find((v)=> v.color == selectedColor)?.sizes || []; // fix: set the sizes of selected Color
 
-  // BUG 6: Empty dependency array - won't reset when color changes
   useEffect(() => {
     setSelectedSize('');
-  }, []);
+  }, [selectedColor]);
 
   // BUG 5: Only checks size, not color
   const handleAddToCart = () => {
