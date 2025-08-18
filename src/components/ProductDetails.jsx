@@ -38,8 +38,7 @@ const ProductDetails = ({
         <p className="text-gray-700 text-lg leading-relaxed">
           {product.description}
         </p>
-        {/* BUG 8: Missing decimal places in price */}
-        <p className="text-5xl font-bold text-blue-600">${product.price}</p>
+        <p className="text-5xl font-bold text-blue-600">${product.price.toFixed(2)}</p>
 
         {/* Color Selector */}
         <div>
