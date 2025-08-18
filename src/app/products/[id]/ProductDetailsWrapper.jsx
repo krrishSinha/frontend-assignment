@@ -13,6 +13,14 @@ export default function ProductDetailsWrapper({ product }) {
 
   const availableSizesForColor = product.variants.find((v)=> v.color == selectedColor)?.sizes || []; // fix: set the sizes of selected Color
 
+  //save products to recently viewed
+  useEffect(() => {
+    const storedViewedProducts = JSON.parse(localStorage.getItem('recentlyViewedProducts')) || []
+    const updatedViewedProducts = [...storedViewedProducts.filter((p)=> p.id !== product.id), product] // to remove duplicates
+    localStorage.setItem('recentlyViewedProducts', JSON.stringify(updatedViewedProducts));
+  }, [product])
+  
+
   useEffect(() => {
     setSelectedSize('');
   }, [selectedColor]);
