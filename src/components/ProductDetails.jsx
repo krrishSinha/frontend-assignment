@@ -52,7 +52,7 @@ const ProductDetails = ({
                 className={`w-10 h-10 rounded-full border-2 ${selectedColor === variant.color
                   ? 'border-blue-500 ring-2 ring-blue-300'
                   : 'border-gray-300'
-                  } focus:outline-none transition-all duration-200`}
+                  } focus:outline-none transition-all duration-200 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2`}
                 style={{ backgroundColor: variant.hex }}
                 onClick={() => onColorSelect(variant.color)}
                 title={variant.color}
@@ -73,7 +73,7 @@ const ProductDetails = ({
                 className={`px-5 py-2 rounded-lg border-2 font-medium transition-all duration-200 ${selectedSize === size
                     ? 'bg-blue-600 text-white border-blue-600'
                     : 'bg-white text-gray-700 border-gray-300 hover:border-blue-400'
-                  } focus:outline-none`}
+                  } focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2`}
                 onClick={() => onSizeSelect(size)}
               >
                 {size}
@@ -86,8 +86,7 @@ const ProductDetails = ({
         {/* Add to Cart Button */}
         <button
           onClick={onAddToCart}
-          // BUG 7: Missing focus styles
-          className="w-full py-4 bg-blue-600 text-white text-xl font-bold rounded-lg shadow-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 focus:outline-none"
+          className="w-full py-4 bg-blue-600 text-white text-xl font-bold rounded-lg shadow-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
         >
           Add to Cart
         </button>
