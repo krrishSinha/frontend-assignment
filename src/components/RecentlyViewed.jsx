@@ -8,11 +8,8 @@ const RecentlyViewed = () => {
   const [recentlyViewedProducts, setRecentlyViewedProducts] = useState([]);
 
   useEffect(() => {
-    // TODO: Implement logic to load recently viewed products from localStorage or cookies.
-    // Ensure only the last 3 unique products are shown.
-    // This component is currently a placeholder.
-    const storedProducts = []; // Replace with actual logic to retrieve from storage
-    setRecentlyViewedProducts(storedProducts);
+    const storedProducts = JSON.parse(localStorage.getItem('recentlyViewedProducts')) || [];
+    setRecentlyViewedProducts(storedProducts.slice(-3)) // to get last 3 products
   }, []);
 
   if (recentlyViewedProducts.length === 0) {
