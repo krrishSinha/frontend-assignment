@@ -8,8 +8,9 @@ import { CartContext } from '@/context/CartContext';
 export default function ProductDetailsWrapper({ product }) {
   const { addToCart } = useContext(CartContext);
 
-  // BUG 1: No default color selected
-  const [selectedColor, setSelectedColor] = useState('');
+  console.log(product);
+  
+  const [selectedColor, setSelectedColor] = useState( product.variants[0]?.color || '' ); // set the initial Color value of Product
   const [selectedSize, setSelectedSize] = useState('');
 
   // BUG 2: Always shows first variant's sizes regardless of selected color
