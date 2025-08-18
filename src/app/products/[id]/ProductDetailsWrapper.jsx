@@ -8,13 +8,10 @@ import { CartContext } from '@/context/CartContext';
 export default function ProductDetailsWrapper({ product }) {
   const { addToCart } = useContext(CartContext);
 
-  console.log(product);
-  
   const [selectedColor, setSelectedColor] = useState( product.variants[0]?.color || '' ); // set the initial Color value of Product
   const [selectedSize, setSelectedSize] = useState('');
 
-  // BUG 2: Always shows first variant's sizes regardless of selected color
-  const availableSizesForColor = product.variants[0]?.sizes || [];
+  const availableSizesForColor = product.variants.find((v)=> v.color == selectedColor)?.sizes || []; // fix: set the sizes of selected Color
 
   // BUG 6: Empty dependency array - won't reset when color changes
   useEffect(() => {
