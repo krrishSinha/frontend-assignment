@@ -1,4 +1,5 @@
 // components/ProductDetails.js
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import React from 'react';
 
@@ -12,7 +13,7 @@ const ProductDetails = ({
   availableSizesForColor,
 }) => {
 
-  // fixed Missing Prop Validation 
+  // fixed Missing Prop Validation
   if (!product || !product.variants) {
     return notFound()
   }
@@ -25,8 +26,8 @@ const ProductDetails = ({
     <div className="flex flex-col md:flex-row gap-8">
       {/* Product Image */}
       <div className="md:w-1/2 flex justify-center items-center bg-gray-100 rounded-lg overflow-hidden shadow-md">
-        {/* BUG 4: Non-optimized image with missing alt text */}
-        <img src={product.imageUrl} alt="" className="w-full h-auto" />
+        {/* Added unoptimized because next js is blocking SVG's */}
+        <Image src={product.imageUrl} alt={product.name} className="w-full h-auto" width={100} height={100} unoptimized />
       </div>
 
       {/* Product Info */}
@@ -50,8 +51,8 @@ const ProductDetails = ({
               <button
                 key={variant.color}
                 className={`w-10 h-10 rounded-full border-2 ${selectedColor === variant.color
-                    ? 'border-blue-500 ring-2 ring-blue-300'
-                    : 'border-gray-300'
+                  ? 'border-blue-500 ring-2 ring-blue-300'
+                  : 'border-gray-300'
                   } focus:outline-none transition-all duration-200`}
                 style={{ backgroundColor: variant.hex }}
                 onClick={() => onColorSelect(variant.color)}
@@ -70,7 +71,6 @@ const ProductDetails = ({
             {availableSizesForColor.map((size) => (
               <button
                 key={size}
-                // BUG 7: Missing focus styles
                 className={`px-5 py-2 rounded-lg border-2 font-medium transition-all duration-200 ${selectedSize === size
                     ? 'bg-blue-600 text-white border-blue-600'
                     : 'bg-white text-gray-700 border-gray-300 hover:border-blue-400'
@@ -81,6 +81,7 @@ const ProductDetails = ({
               </button>
             ))}
           </div>
+
         </div>
 
         {/* Add to Cart Button */}
