@@ -17,10 +17,9 @@ export default function ProductDetailsWrapper({ product }) {
     setSelectedSize('');
   }, [selectedColor]);
 
-  // BUG 5: Only checks size, not color
   const handleAddToCart = () => {
-    if (!selectedSize) {
-      alert('Please select a size.');
+    if (!selectedSize || !selectedColor  ) {
+      alert('Please select both Color and Size.');
       return;
     }
     addToCart(product, selectedColor, selectedSize);
