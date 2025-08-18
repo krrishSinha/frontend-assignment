@@ -1,4 +1,5 @@
 // components/ProductDetails.js
+import { notFound } from 'next/navigation';
 import React from 'react';
 
 const ProductDetails = ({
@@ -10,7 +11,11 @@ const ProductDetails = ({
   onAddToCart,
   availableSizesForColor,
 }) => {
-  // BUG 3: Missing prop validation (removed null check)
+
+  // fixed Missing Prop Validation 
+  if (!product || !product.variants) {
+    return notFound()
+  }
 
   const selectedVariant = product.variants.find(
     (v) => v.color === selectedColor,
@@ -44,11 +49,10 @@ const ProductDetails = ({
             {product.variants.map((variant) => (
               <button
                 key={variant.color}
-                className={`w-10 h-10 rounded-full border-2 ${
-                  selectedColor === variant.color
+                className={`w-10 h-10 rounded-full border-2 ${selectedColor === variant.color
                     ? 'border-blue-500 ring-2 ring-blue-300'
                     : 'border-gray-300'
-                } focus:outline-none transition-all duration-200`}
+                  } focus:outline-none transition-all duration-200`}
                 style={{ backgroundColor: variant.hex }}
                 onClick={() => onColorSelect(variant.color)}
                 title={variant.color}
@@ -67,11 +71,10 @@ const ProductDetails = ({
               <button
                 key={size}
                 // BUG 7: Missing focus styles
-                className={`px-5 py-2 rounded-lg border-2 font-medium transition-all duration-200 ${
-                  selectedSize === size
+                className={`px-5 py-2 rounded-lg border-2 font-medium transition-all duration-200 ${selectedSize === size
                     ? 'bg-blue-600 text-white border-blue-600'
                     : 'bg-white text-gray-700 border-gray-300 hover:border-blue-400'
-                } focus:outline-none`}
+                  } focus:outline-none`}
                 onClick={() => onSizeSelect(size)}
               >
                 {size}
