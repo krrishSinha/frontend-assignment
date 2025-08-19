@@ -1,7 +1,6 @@
-// src/context/CartContext.jsx
 'use client';
 
-import React, { createContext, useState, useEffect } from 'react';
+import React, { createContext, useState, useEffect, useMemo } from 'react';
 
 export const CartContext = createContext();
 
@@ -10,12 +9,21 @@ export const CartProvider = ({ children }) => {
 
   useEffect(() => {
     const storedCart = localStorage.getItem('cartItems');
-    if (storedCart) setCartItems(JSON.parse(storedCart));
+    if (storedCart) {
+      try {
+        const parsedCart = JSON.parse(storedCart);
+        setCartItems(parsedCart);
+      } catch (error) {
+        console.error('Error parsing stored cart:', error);
+        setCartItems([]);
+      }
+    }
   }, []);
 
   useEffect(() => {
     localStorage.setItem('cartItems', JSON.stringify(cartItems));
   }, [cartItems]);
+
 
   const addToCart = (product, selectedColor, selectedSize) => {
     setCartItems((prevItems) => {
@@ -27,9 +35,15 @@ export const CartProvider = ({ children }) => {
       );
 
       if (existingItemIndex >= 0) {
-        const updatedItems = [...prevItems];
-        updatedItems[existingItemIndex].quantity += 1;
-        return updatedItems;
+        return prevItems.map((item, index) => {
+          if (index === existingItemIndex) {
+            return {
+              ...item,
+              quantity: item.quantity + 1
+            };
+          }
+          return item;
+        });
       }
 
       return [
@@ -52,12 +66,25 @@ export const CartProvider = ({ children }) => {
     setCartItems((prev) => prev.filter((item) => item.id !== itemId));
   };
 
+  const decreaseQuantity = (itemId) => {
+    setCartItems((prevItems) => {
+      return prevItems.map((item) => {
+        if (item.id === itemId) {
+          return {
+            ...item,
+            quantity: Math.max(0, item.quantity - 1)
+          };
+        }
+        return item;
+      }).filter(item => item.quantity > 0); // Remove items with quantity 0
+    });
+  };
+
   const clearCart = () => setCartItems([]);
 
   return (
     <CartContext.Provider
-      value={{ cartItems, addToCart, removeFromCart, clearCart }}
-    >
+      value={{ cartItems, setCartItems, addToCart, removeFromCart, clearCart, decreaseQuantity}}>
       {children}
     </CartContext.Provider>
   );

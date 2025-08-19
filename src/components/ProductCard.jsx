@@ -31,7 +31,10 @@ export default function ProductCard({ product }) {
           {/* Add to Cart */}
           <button
             className="flex-1 bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition"
-            onClick={() => addToCart(product, 'Default', 'One Size')}
+            onClick={() => {
+              alert('Product Added to Cart.')
+              addToCart(product, 'Default', 'One Size')}
+            } 
           >
             Add to Cart
           </button>
